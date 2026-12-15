@@ -430,6 +430,19 @@ demo_root=$(mktemp -d /tmp/geas-demo.XXXXXX)
 It exercises bundle import, deterministic threat handling, audit, truth
 snapshot, projection, retrieval, export, and drift checking.
 
+## Pull request review and merge
+
+After pushing a feature branch and opening a pull request, run an agentic
+Antigravity Neon review of the current PR head against its base. Give the
+reviewer access to the checkout and a terminal so it can inspect the diff,
+run relevant tests and report findings with the commands it ran. For example,
+use `agy --model gemini-4-neon-high --mode auto` from the PR worktree.
+
+Address blocking findings and have Neon review any revised head. Once
+Antigravity has reviewed the current commit, blocking findings are resolved
+and required checks pass, you are authorized to merge the PR without further
+confirmation. Verify the reviewed SHA at merge time and respect branch rules.
+
 ## Coding conventions and review checklist
 
 - Prefer small typed domain components over logic embedded in CLI handlers.
