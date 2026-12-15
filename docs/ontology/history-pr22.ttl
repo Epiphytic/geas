@@ -1,0 +1,16 @@
+@prefix tx: <urn:geas:repo:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+tx:history tx:includes tx:pr22 .
+
+tx:pr22 a tx:PullRequest ;
+    rdfs:label "Map Geas capabilities and Git history in Tix repository graphs" ;
+    rdfs:comment "Documents the merged command surface through PR 20, links code and test evidence, and checks command coverage. Adds agentic Antigravity Neon review in auto mode and documents merge authorization. PR 21 remains outside this baseline." ;
+    tx:number 22 ;
+    tx:url <https://github.com/Epiphytic/geas/pull/22> ;
+    tx:follows tx:pr20 ;
+    tx:workItem "geas-bcm" ;
+    tx:affects tx:specification ;
+    tx:evidence <https://github.com/Epiphytic/geas/pull/22/files>,
+        <https://github.com/Epiphytic/geas/commit/c3e9d2202c31ae41fe43d0ea7b05bda171380fff>,
+        <https://github.com/Epiphytic/geas/commit/851451aa6a67f4a1a746d2c977de058357aedcdf> .

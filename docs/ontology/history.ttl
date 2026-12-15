@@ -1,0 +1,267 @@
+@prefix tx: <urn:geas:repo:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+tx:history a tx:History ;
+    rdfs:label "Geas repository history" ;
+    rdfs:comment "First-parent changes from initialization through PR 20. Pull request dates come from GitHub. Direct commits use Git committer dates." ;
+    tx:includes tx:commitd59f9d26a805, tx:pr2, tx:pr3, tx:pr4, tx:pr5, tx:pr6, tx:pr7, tx:pr8, tx:pr9, tx:pr10, tx:pr11, tx:pr12, tx:pr13, tx:pr14, tx:pr15, tx:pr16, tx:pr17, tx:commitd6bf3f578e6b, tx:commit11383590fd18, tx:commitb22a83a5455b, tx:commitae6d2b931009, tx:commit36f2379030c6, tx:commitedd32edede3f, tx:pr18, tx:pr19, tx:pr20, tx:authority, tx:derivation, tx:inert .
+
+tx:commitd59f9d26a805 a tx:Commit ;
+    rdfs:label "Initialize ontology-backed research agent" ;
+    tx:url <https://github.com/Epiphytic/geas/commit/d59f9d26a805b39d3292f86f482efa7915884b8c> ;
+    tx:committedAt "2026-08-02T11:17:05-07:00"^^xsd:dateTime ;
+    tx:affects tx:specification, tx:workflow .
+
+tx:pr2 a tx:PullRequest ;
+    rdfs:label "Plan deterministic search and acquisition" ;
+    tx:number 2 ;
+    tx:url <https://github.com/Epiphytic/geas/pull/2> ;
+    tx:state "merged" ;
+    tx:mergeCommit <https://github.com/Epiphytic/geas/commit/33968a0e595fd2acc4504d011c2c3d6432161862> ;
+    tx:mergedAt "2026-08-02T18:48:04Z"^^xsd:dateTime ;
+    tx:follows tx:commitd59f9d26a805 ;
+    tx:affects tx:discovery .
+
+tx:pr3 a tx:PullRequest ;
+    rdfs:label "Build offline discovery vertical slice" ;
+    tx:number 3 ;
+    tx:url <https://github.com/Epiphytic/geas/pull/3> ;
+    tx:state "merged" ;
+    tx:mergeCommit <https://github.com/Epiphytic/geas/commit/d79cb97841cd30829a49e38cac18aaf78042b3b0> ;
+    tx:mergedAt "2026-08-02T19:02:53Z"^^xsd:dateTime ;
+    tx:follows tx:pr2 ;
+    tx:affects tx:local, tx:storage .
+
+tx:pr4 a tx:PullRequest ;
+    rdfs:label "Build deterministic persistent research knowledge system" ;
+    tx:number 4 ;
+    tx:url <https://github.com/Epiphytic/geas/pull/4> ;
+    tx:state "merged" ;
+    tx:mergeCommit <https://github.com/Epiphytic/geas/commit/4ae3fa58fe60d1ec776f6fdb8e28c168cb5405de> ;
+    tx:mergedAt "2026-08-03T06:58:59Z"^^xsd:dateTime ;
+    tx:follows tx:pr3 ;
+    tx:affects tx:knowledge, tx:projection, tx:crossref .
+
+tx:pr5 a tx:PullRequest ;
+    rdfs:label "Remove unconfigured Crossref contact identity" ;
+    tx:number 5 ;
+    tx:url <https://github.com/Epiphytic/geas/pull/5> ;
+    tx:state "merged" ;
+    tx:mergeCommit <https://github.com/Epiphytic/geas/commit/65ad6fc7cea8333566bc1b7e1d1aefcb46dc5a6b> ;
+    tx:mergedAt "2026-08-03T06:59:55Z"^^xsd:dateTime ;
+    tx:follows tx:pr4 ;
+    tx:affects tx:crossref .
+
+tx:pr6 a tx:PullRequest ;
+    rdfs:label "Add governed OpenAlex scholarly discovery" ;
+    tx:number 6 ;
+    tx:url <https://github.com/Epiphytic/geas/pull/6> ;
+    tx:state "merged" ;
+    tx:mergeCommit <https://github.com/Epiphytic/geas/commit/c649334e59ce9f0b4310a1376a3911ddf2764aeb> ;
+    tx:mergedAt "2026-08-03T17:53:40Z"^^xsd:dateTime ;
+    tx:follows tx:pr5 ;
+    tx:affects tx:openalex .
+
+tx:pr7 a tx:PullRequest ;
+    rdfs:label "Add deterministic scholarly identifiers" ;
+    tx:number 7 ;
+    tx:url <https://github.com/Epiphytic/geas/pull/7> ;
+    tx:state "merged" ;
+    tx:mergeCommit <https://github.com/Epiphytic/geas/commit/fdca4371e7f492832b67726407a3f69d8e0644e6> ;
+    tx:mergedAt "2026-08-03T17:56:49Z"^^xsd:dateTime ;
+    tx:follows tx:pr6 ;
+    tx:affects tx:identifiers .
+
+tx:pr8 a tx:PullRequest ;
+    rdfs:label "Add Europe PMC lite discovery" ;
+    tx:number 8 ;
+    tx:url <https://github.com/Epiphytic/geas/pull/8> ;
+    tx:state "merged" ;
+    tx:mergeCommit <https://github.com/Epiphytic/geas/commit/14f704549082a57057af4a57be2df157e079f739> ;
+    tx:mergedAt "2026-08-03T18:25:16Z"^^xsd:dateTime ;
+    tx:follows tx:pr7 ;
+    tx:affects tx:europePmc .
+
+tx:pr9 a tx:PullRequest ;
+    rdfs:label "Add license-aware Unpaywall resolution" ;
+    tx:number 9 ;
+    tx:url <https://github.com/Epiphytic/geas/pull/9> ;
+    tx:state "merged" ;
+    tx:mergeCommit <https://github.com/Epiphytic/geas/commit/c73f10a270036c5b3240e5254c50202e9fd88f5d> ;
+    tx:mergedAt "2026-08-03T18:34:49Z"^^xsd:dateTime ;
+    tx:follows tx:pr8 ;
+    tx:affects tx:unpaywall .
+
+tx:pr10 a tx:PullRequest ;
+    rdfs:label "Add format-neutral document acquisition" ;
+    tx:number 10 ;
+    tx:url <https://github.com/Epiphytic/geas/pull/10> ;
+    tx:state "merged" ;
+    tx:mergeCommit <https://github.com/Epiphytic/geas/commit/b366a3af7403b75202eec1f6342d784c8732b8fa> ;
+    tx:mergedAt "2026-08-03T19:24:26Z"^^xsd:dateTime ;
+    tx:follows tx:pr9 ;
+    tx:affects tx:remote, tx:parsing .
+
+tx:pr11 a tx:PullRequest ;
+    rdfs:label "Sandbox native document parsers" ;
+    tx:number 11 ;
+    tx:url <https://github.com/Epiphytic/geas/pull/11> ;
+    tx:state "merged" ;
+    tx:mergeCommit <https://github.com/Epiphytic/geas/commit/081918443ede222785f4a194303990579601973b> ;
+    tx:mergedAt "2026-08-03T20:49:22Z"^^xsd:dateTime ;
+    tx:follows tx:pr10 ;
+    tx:affects tx:sandbox .
+
+tx:pr12 a tx:PullRequest ;
+    rdfs:label "Add structural document anchors" ;
+    tx:number 12 ;
+    tx:url <https://github.com/Epiphytic/geas/pull/12> ;
+    tx:state "merged" ;
+    tx:mergeCommit <https://github.com/Epiphytic/geas/commit/d37801d19bd08d1a6b4e42ab585122de793f4ac8> ;
+    tx:mergedAt "2026-08-03T21:06:56Z"^^xsd:dateTime ;
+    tx:follows tx:pr11 ;
+    tx:affects tx:structure .
+
+tx:pr13 a tx:PullRequest ;
+    rdfs:label "Build citation graph and maintained research ontology" ;
+    tx:number 13 ;
+    tx:url <https://github.com/Epiphytic/geas/pull/13> ;
+    tx:state "merged" ;
+    tx:mergeCommit <https://github.com/Epiphytic/geas/commit/bad05582b80d3b7740156cede26095864638d786> ;
+    tx:mergedAt "2026-08-03T21:51:06Z"^^xsd:dateTime ;
+    tx:follows tx:pr12 ;
+    tx:affects tx:citations, tx:bundles .
+
+tx:pr14 a tx:PullRequest ;
+    rdfs:label "Add Git-native proposal promotion" ;
+    tx:number 14 ;
+    tx:url <https://github.com/Epiphytic/geas/pull/14> ;
+    tx:state "merged" ;
+    tx:mergeCommit <https://github.com/Epiphytic/geas/commit/22bc357832f0f3407b840d34aaa4631ab384a468> ;
+    tx:mergedAt "2026-08-04T03:33:28Z"^^xsd:dateTime ;
+    tx:follows tx:pr13 ;
+    tx:affects tx:promotion .
+
+tx:pr15 a tx:PullRequest ;
+    rdfs:label "Build autonomous ontology research workflow" ;
+    tx:number 15 ;
+    tx:url <https://github.com/Epiphytic/geas/pull/15> ;
+    tx:state "merged" ;
+    tx:mergeCommit <https://github.com/Epiphytic/geas/commit/905d47efdcc2c8ff9276e8eebd6a304389185507> ;
+    tx:mergedAt "2026-08-04T23:15:11Z"^^xsd:dateTime ;
+    tx:follows tx:pr14 ;
+    tx:affects tx:build, tx:extraction, tx:candidates .
+
+tx:pr16 a tx:PullRequest ;
+    rdfs:label "Rename CLI and document Geas use cases" ;
+    tx:number 16 ;
+    tx:url <https://github.com/Epiphytic/geas/pull/16> ;
+    tx:state "merged" ;
+    tx:mergeCommit <https://github.com/Epiphytic/geas/commit/a8fae79de50e377c2e836311b12c203edf9da5d2> ;
+    tx:mergedAt "2026-08-04T23:21:21Z"^^xsd:dateTime ;
+    tx:follows tx:pr15 ;
+    tx:affects tx:interface .
+
+tx:pr17 a tx:PullRequest ;
+    rdfs:label "Add Geas coding agent guide" ;
+    tx:number 17 ;
+    tx:url <https://github.com/Epiphytic/geas/pull/17> ;
+    tx:state "merged" ;
+    tx:mergeCommit <https://github.com/Epiphytic/geas/commit/2f063b2a2003e541ef9e95fb5ff47883166ae503> ;
+    tx:mergedAt "2026-08-04T23:27:24Z"^^xsd:dateTime ;
+    tx:follows tx:pr16 ;
+    tx:affects tx:specification .
+
+tx:commitd6bf3f578e6b a tx:Commit ;
+    rdfs:label "Add shared ontology workflows and expert exports" ;
+    tx:url <https://github.com/Epiphytic/geas/commit/d6bf3f578e6bfe3bc32ca62237b158d688fb8caf> ;
+    tx:committedAt "2026-08-25T14:15:59-07:00"^^xsd:dateTime ;
+    tx:follows tx:pr17 ;
+    tx:affects tx:export .
+
+tx:commit11383590fd18 a tx:Commit ;
+    rdfs:label "Move live configuration to user config root" ;
+    tx:url <https://github.com/Epiphytic/geas/commit/11383590fd182e05640ea4016beaa55180166792> ;
+    tx:committedAt "2026-08-25T20:08:53-07:00"^^xsd:dateTime ;
+    tx:follows tx:commitd6bf3f578e6b ;
+    tx:affects tx:profiles .
+
+tx:commitb22a83a5455b a tx:Commit ;
+    rdfs:label "Add freshness-aware portable ontology artifacts" ;
+    tx:url <https://github.com/Epiphytic/geas/commit/b22a83a5455bd0515f37fe1aab36353ab51eeb7c> ;
+    tx:committedAt "2026-08-26T10:38:24-07:00"^^xsd:dateTime ;
+    tx:follows tx:commit11383590fd18 ;
+    tx:affects tx:artifacts .
+
+tx:commitae6d2b931009 a tx:Commit ;
+    rdfs:label "Add global ontology build defaults" ;
+    tx:url <https://github.com/Epiphytic/geas/commit/ae6d2b93100948fca73fcb0e736698f7a6d8191e> ;
+    tx:committedAt "2026-08-26T10:57:28-07:00"^^xsd:dateTime ;
+    tx:follows tx:commitb22a83a5455b ;
+    tx:affects tx:build .
+
+tx:commit36f2379030c6 a tx:Commit ;
+    rdfs:label "Add Git-mediated ontology acceptance" ;
+    tx:url <https://github.com/Epiphytic/geas/commit/36f2379030c6d477e727dee2939e20533f8bbe9e> ;
+    tx:committedAt "2026-08-26T11:25:59-07:00"^^xsd:dateTime ;
+    tx:follows tx:commitae6d2b931009 ;
+    tx:affects tx:promotion, tx:acceptance .
+
+tx:commitedd32edede3f a tx:Commit ;
+    rdfs:label "docs: design deterministic agent skill exports" ;
+    tx:url <https://github.com/Epiphytic/geas/commit/edd32edede3f0f9ccceedf3329d05875bb76c226> ;
+    tx:committedAt "2026-08-26T13:44:02-07:00"^^xsd:dateTime ;
+    tx:follows tx:commit36f2379030c6 ;
+    tx:affects tx:skills .
+
+tx:pr18 a tx:PullRequest ;
+    rdfs:label "Add deterministic Geas agent skill lifecycle" ;
+    tx:number 18 ;
+    tx:url <https://github.com/Epiphytic/geas/pull/18> ;
+    tx:state "merged" ;
+    tx:mergeCommit <https://github.com/Epiphytic/geas/commit/992b3c639e6e3ffb0f7bb63be7fb69e19bd60154> ;
+    tx:mergedAt "2026-08-29T04:22:29Z"^^xsd:dateTime ;
+    tx:follows tx:commitedd32edede3f ;
+    tx:affects tx:skills, tx:builtin, tx:updates .
+
+tx:pr19 a tx:PullRequest ;
+    rdfs:label "feat: add Git-connected ontology catalogs and trust" ;
+    tx:number 19 ;
+    tx:url <https://github.com/Epiphytic/geas/pull/19> ;
+    tx:state "merged" ;
+    tx:mergeCommit <https://github.com/Epiphytic/geas/commit/566ccdd867c4b4b1af7f572268ad1ebfb6cc4949> ;
+    tx:mergedAt "2026-09-01T20:08:02Z"^^xsd:dateTime ;
+    tx:follows tx:pr18 ;
+    tx:affects tx:catalog, tx:subscriptions, tx:trust, tx:writeback .
+
+tx:pr20 a tx:PullRequest ;
+    rdfs:label "feat: add deterministic Ontosphere RDF export" ;
+    tx:number 20 ;
+    tx:url <https://github.com/Epiphytic/geas/pull/20> ;
+    tx:state "merged" ;
+    tx:mergeCommit <https://github.com/Epiphytic/geas/commit/9490a901db509fc30ed88967391826c2a1d2f877> ;
+    tx:mergedAt "2026-09-02T06:14:30Z"^^xsd:dateTime ;
+    tx:follows tx:pr19 ;
+    tx:affects tx:rdf .
+
+tx:authority a tx:Decision ;
+    rdfs:label "Git governs maintained ontology acceptance" ;
+    tx:affects tx:promotion, tx:truth ;
+    tx:recordedIn tx:pr14 ;
+    tx:evidence
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/docs/PROMOTIONS.md> .
+
+tx:derivation a tx:Decision ;
+    rdfs:label "Rebuild projections from canonical data on drift" ;
+    tx:affects tx:projection, tx:truth ;
+    tx:recordedIn tx:pr4 ;
+    tx:evidence
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/docs/SOURCE_OF_TRUTH.md> .
+
+tx:inert a tx:Decision ;
+    rdfs:label "Keep native parsing inside the sandbox" ;
+    tx:affects tx:sandbox, tx:parsing ;
+    tx:recordedIn tx:pr11 ;
+    tx:evidence
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/sandbox.py> .

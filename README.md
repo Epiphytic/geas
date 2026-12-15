@@ -7,6 +7,7 @@ one-time report.
 
 The project is developed at
 [`Epiphytic/geas`](https://github.com/Epiphytic/geas). Its CLI is `geas`.
+See the [repository ontology](docs/ontology/) for the capability map, source links and change history.
 
 ## Common use cases
 

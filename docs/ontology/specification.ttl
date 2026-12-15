@@ -1,0 +1,547 @@
+@prefix tx: <urn:geas:repo:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+tx:specification a tx:Specification ;
+    rdfs:label "Geas as-built specification" ;
+    rdfs:comment "Geas preserves immutable research sources, builds searchable libraries and maintains reviewed, evidence-linked knowledge through Git. This graph describes the implementation through PR 20." ;
+    rdfs:seeAlso <https://github.com/Epiphytic/geas/tree/9490a901db509fc30ed88967391826c2a1d2f877> .
+
+tx:interface a tx:Capability ;
+    rdfs:label "Command line and profiles" ;
+    tx:partOf tx:specification ;
+    rdfs:comment "The geas executable composes trusted configuration and returns structured results. The setup guide walks operators through installation, research and export." ;
+    tx:command "setup-guide" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/cli.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/onboarding.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_onboarding.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_user_config.py> .
+
+tx:profiles a tx:Capability ;
+    rdfs:label "User configuration" ;
+    tx:partOf tx:interface ;
+    rdfs:comment "Initialization scaffolds named profiles and modular secret sources under the user configuration root. Only allowlisted names are loaded without shell expansion." ;
+    tx:command "config-init" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/user_config.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/paths.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/secrets.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_user_config.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_paths.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_secrets.py> .
+
+tx:workflow a tx:Capability ;
+    rdfs:label "Workflow transitions" ;
+    tx:partOf tx:interface ;
+    rdfs:comment "The state machine checks requested transitions against a fixed order. Retrieved text and model responses have no transition authority." ;
+    tx:command "workflow-transition" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/workflow.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_workflow.py> .
+
+tx:policy a tx:Capability ;
+    rdfs:label "Threat handling" ;
+    tx:partOf tx:workflow ;
+    rdfs:comment "Stage, severity and threat status determine the permitted action. Observations retain topic and source version context so suspect material remains inspectable." ;
+    tx:command "policy-check" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/policy.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/knowledge.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_policy.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_knowledge_projection.py> .
+
+tx:approvals a tx:Capability ;
+    rdfs:label "Scoped overrides" ;
+    tx:partOf tx:workflow ;
+    rdfs:comment "A local authenticated principal can grant an expiring single-use override bound to an exact request." ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/approvals.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_approvals.py> .
+
+tx:storage a tx:Capability ;
+    rdfs:label "Immutable research store" ;
+    tx:partOf tx:specification ;
+    rdfs:comment "Canonical JSON and content hashes identify records. The store archives original bytes separately from derived records and permits identical repeated writes." ;
+    tx:command "store-init", "source-add" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/models.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/store.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_models.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_store.py> .
+
+tx:deposits a tx:Capability ;
+    rdfs:label "User deposits" ;
+    tx:partOf tx:storage ;
+    rdfs:comment "Deposits bind archived files to declared provenance, handling and permissions with optional Nostr ownership evidence." ;
+    tx:command "deposit-add" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/deposits.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_deposits.py> .
+
+tx:discovery a tx:Capability ;
+    rdfs:label "Discovery planning" ;
+    tx:partOf tx:specification ;
+    rdfs:comment "Connector capabilities, trusted vocabulary, retention and request limits constrain query plans. A discovery hit alone cannot support a claim." ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/discovery.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/planning.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/operator_policy.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_planning.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_operator_policy.py> .
+
+tx:local a tx:Capability ;
+    rdfs:label "Local research" ;
+    tx:partOf tx:discovery ;
+    rdfs:comment "The offline workflow discovers files under selected roots and acquires eligible local sources without a network connector." ;
+    tx:command "research-local" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/research.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/connectors/local_file.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_offline_research.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_local_connector.py> .
+
+tx:crossref a tx:Capability ;
+    rdfs:label "Crossref works" ;
+    tx:partOf tx:discovery ;
+    rdfs:comment "Bibliographic queries return normalized DOI metadata. Contact attribution depends on operator configuration." ;
+    tx:command "discover-crossref" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/connectors/crossref.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_crossref_connector.py> .
+
+tx:openalex a tx:Capability ;
+    rdfs:label "OpenAlex works" ;
+    tx:partOf tx:discovery ;
+    rdfs:comment "Authenticated requests retrieve scholarly work metadata under configured limits." ;
+    tx:command "discover-openalex" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/connectors/openalex.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_openalex_connector.py> .
+
+tx:europePmc a tx:Capability ;
+    rdfs:label "Europe PMC articles" ;
+    tx:partOf tx:discovery ;
+    rdfs:comment "Lite search returns bibliographic leads with available biomedical identifiers." ;
+    tx:command "discover-europe-pmc" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/connectors/europe_pmc.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_europe_pmc_connector.py> .
+
+tx:mojeek a tx:Capability ;
+    rdfs:label "Transient web leads" ;
+    tx:partOf tx:discovery ;
+    rdfs:comment "Mojeek search results stay transient under unconfirmed storage rights. Search snippets cannot serve as evidence." ;
+    tx:command "discover-mojeek" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/connectors/mojeek.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_mojeek_connector.py> .
+
+tx:unpaywall a tx:Capability ;
+    rdfs:label "Open access resolution" ;
+    tx:partOf tx:discovery ;
+    rdfs:comment "DOI resolution records candidate locations and license information. An open access label alone grants no storage permission." ;
+    tx:command "resolve-unpaywall" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/connectors/unpaywall.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_unpaywall.py> .
+
+tx:acquisition a tx:Capability ;
+    rdfs:label "Repository acquisition" ;
+    tx:partOf tx:discovery ;
+    rdfs:comment "Supported saved GitHub hits resolve through official APIs to immutable repository snapshots for parsing. Coverage excludes arbitrary tree traversal." ;
+    tx:command "acquire-discovery" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/discovery_acquisition.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_discovery_acquisition.py> .
+
+tx:remote a tx:Capability ;
+    rdfs:label "Remote document acquisition" ;
+    tx:partOf tx:unpaywall ;
+    rdfs:comment "License and network checks gate bounded document downloads from stored resolutions before parsing." ;
+    tx:command "acquire-open-access" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/remote_acquisition.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_remote_acquisition.py> .
+
+tx:parsing a tx:Capability ;
+    rdfs:label "Inert text derivation" ;
+    tx:partOf tx:storage ;
+    rdfs:comment "Versioned parser provenance connects original bytes to a separate quarantined text derivation. Parsing preserves the source trust level." ;
+    tx:command "parse-document" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/parsing.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_parsing.py> .
+
+tx:sandbox a tx:Capability ;
+    rdfs:label "Native parser isolation" ;
+    tx:partOf tx:parsing ;
+    rdfs:comment "Bubblewrap confines native parsers. Failure to establish isolation stops parsing." ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/sandbox.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_sandbox.py> .
+
+tx:structure a tx:Capability ;
+    rdfs:label "Structural selectors" ;
+    tx:partOf tx:parsing ;
+    rdfs:comment "Stable document, page, section, heading and block anchors address exact ranges. Inventory queries can list derivations without source text." ;
+    tx:command "derive-structure", "structure-show", "structure-list" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/structure.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_structure.py> .
+
+tx:identifiers a tx:Capability ;
+    rdfs:label "Scholarly identifiers" ;
+    tx:partOf tx:structure ;
+    rdfs:comment "Normalization handles DOI, PMID, PMCID, ORCID, ROR and ISSN values before matching." ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/identifiers.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_identifiers.py> .
+
+tx:citations a tx:Capability ;
+    rdfs:label "Citation graph" ;
+    tx:partOf tx:structure ;
+    rdfs:comment "Exact structural ranges ground identifier references. Lookup exposes inbound references and deterministic metadata matches." ;
+    tx:command "derive-citations", "identifier-show" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/citations.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/projection.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_citations.py> .
+
+tx:library a tx:Capability ;
+    rdfs:label "Source libraries" ;
+    tx:partOf tx:specification ;
+    rdfs:comment "A manifest selects immutable parsed sources for a snapshot with its own inventory and rebuildable search index independent of accepted concepts." ;
+    tx:command "library-build", "library-show" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/library.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_source_library.py> .
+
+tx:context a tx:Capability ;
+    rdfs:label "Exact anchor retrieval" ;
+    tx:partOf tx:library ;
+    rdfs:comment "Deterministic lexical queries return source anchors. Bounded context packages retain selectors, hashes and truncation information." ;
+    tx:command "library-query", "library-context" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/library.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_source_library.py> .
+
+tx:knowledge a tx:Capability ;
+    rdfs:label "Reviewed knowledge" ;
+    tx:partOf tx:specification ;
+    rdfs:comment "Import validates concepts, evidence, claims, competing positions and knowledge gaps together. Tainted support cannot establish accepted claims." ;
+    tx:command "knowledge-import" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/knowledge.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_knowledge_projection.py> .
+
+tx:bundles a tx:Capability ;
+    rdfs:label "Maintained bundles" ;
+    tx:partOf tx:knowledge ;
+    rdfs:comment "Path confinement and SHA-256 pins bind source cards to exact evidence quotes for reproducible seed imports." ;
+    tx:command "bundle-import" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/bundles.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_bundles.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_demo_ontology.py> .
+
+tx:build a tx:Capability ;
+    rdfs:label "Resumable ontology workers" ;
+    tx:partOf tx:knowledge ;
+    rdfs:comment "Initialization writes inspectable defaults. Workers checkpoint discovery, source claims, extraction and candidate generation within a time budget and reserve time for finalization. Operators can check configuration offline, refresh discovery or reconsider compatible proposals." ;
+    tx:command "ontology-init", "ontology-build" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/ontology_build.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/ontology_config.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_ontology_build.py> .
+
+tx:providers a tx:Capability ;
+    rdfs:label "Tool-free providers" ;
+    tx:partOf tx:build ;
+    rdfs:comment "Operators can inspect configured models and test a provider. Local and API clients and isolated Codex and Claude runs produce data under output limits." ;
+    tx:command "providers", "model-smoke" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/providers.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_providers.py> .
+
+tx:routing a tx:Capability ;
+    rdfs:label "External model policy" ;
+    tx:partOf tx:providers ;
+    rdfs:comment "Authorization binds the operation, provider, endpoint, model, data class, input kind and hash before sending data." ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/model_policy.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_model_policy.py> .
+
+tx:budget a tx:Capability ;
+    rdfs:label "Usage accounting" ;
+    tx:partOf tx:providers ;
+    rdfs:comment "Transactional reservations charge worst-case usage before calls. Settlement accounts for measured use and interrupted reservations remain charged." ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/budget.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_budget.py> .
+
+tx:extraction a tx:Capability ;
+    rdfs:label "Grounded proposals" ;
+    tx:partOf tx:build ;
+    rdfs:comment "Strict JSON validation checks selected anchors, exact quotes, hierarchy and scope. Exhausted output capacity is reported separately from invalid schema. Valid results remain proposals." ;
+    tx:command "propose-extraction" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/extraction.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_extraction.py> .
+
+tx:evaluation a tx:Capability ;
+    rdfs:label "Proposal evaluation" ;
+    tx:partOf tx:extraction ;
+    rdfs:comment "Deterministic comparison and subtree selection inspect validated proposals without changing review state." ;
+    tx:command "compare-extractions", "proposal-slice" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/model_evaluation.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_model_evaluation.py> .
+
+tx:candidates a tx:Capability ;
+    rdfs:label "Candidate bundles" ;
+    tx:partOf tx:extraction ;
+    rdfs:comment "Repository-scoped candidate files render validated proposals for review separately from accepted seeds." ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/candidate_bundles.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_candidate_bundles.py> .
+
+tx:promotion a tx:Capability ;
+    rdfs:label "Git promotion" ;
+    tx:partOf tx:knowledge ;
+    rdfs:comment "A staged manifest identifies the exact proposal. Verification against a canonical Git branch gates materialization after review." ;
+    tx:command "promotion-stage", "promotion-verify", "promotion-apply" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/promotion.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_promotion.py> .
+
+tx:audit a tx:Capability ;
+    rdfs:label "Evidence audit" ;
+    tx:partOf tx:knowledge ;
+    rdfs:comment "Model-free checks surface missing or tainted support, dissent problems, stale knowledge, inconsistent resolutions and retraction signals." ;
+    tx:command "knowledge-audit" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/audit.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_audit.py> .
+
+tx:truth a tx:Capability ;
+    rdfs:label "Truth snapshots" ;
+    tx:partOf tx:knowledge ;
+    rdfs:comment "Snapshots inventory canonical Git bytes, schemas, immutable records and blobs. Checking detects drift from the selected inventory." ;
+    tx:command "truth-snapshot", "truth-check" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/truth.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_truth.py> .
+
+tx:projection a tx:Capability ;
+    rdfs:label "SQLite projection" ;
+    tx:partOf tx:truth ;
+    rdfs:comment "A temporary projection is built, validated and stamped before replacement. Rebuilding from authoritative data repairs drift." ;
+    tx:command "projection-build", "projection-stamp", "projection-check" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/projection.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/truth.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_knowledge_projection.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_truth.py> .
+
+tx:query a tx:Capability ;
+    rdfs:label "Knowledge retrieval" ;
+    tx:partOf tx:projection ;
+    rdfs:comment "FTS5 and typed filters select knowledge deterministically. Topic views retain hierarchy, provenance, temporal context, disagreements, gaps and threats." ;
+    tx:command "knowledge-query", "topic-show" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/projection.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_knowledge_projection.py> .
+
+tx:export a tx:Capability ;
+    rdfs:label "Topic exports" ;
+    tx:partOf tx:query ;
+    rdfs:comment "Operators can export a Markdown topic page, a cross-linked Obsidian vault or agent instructions with a relative vault link." ;
+    tx:command "topic-export" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/render.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/cli.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_topic_export_cli.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_demo_ontology.py> .
+
+tx:rdf a tx:Capability ;
+    rdfs:label "Ontosphere Turtle" ;
+    tx:partOf tx:export ;
+    rdfs:comment "Turtle export projects accepted topic knowledge into RDF in one direction. Generated graphs have no promotion authority." ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/rdf_render.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_rdf_render.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_topic_export_cli.py> .
+
+tx:benchmark a tx:Capability ;
+    rdfs:label "Workload measurements" ;
+    tx:partOf tx:projection ;
+    rdfs:comment "Configured tiers exercise canonical writes, projection rebuilds and deterministic queries with reproducible workload sizes." ;
+    tx:command "projection-benchmark" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/benchmark.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/workload.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_benchmark.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_workload.py> .
+
+tx:catalog a tx:Capability ;
+    rdfs:label "Ontology catalogs" ;
+    tx:partOf tx:specification ;
+    rdfs:comment "The active profile and repository catalogs expose named candidates. Resolution distinguishes origin and identity before use." ;
+    tx:command "list", "ontology-list" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/ontology_catalog.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/ontology_resolution.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_ontology_catalog.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_ontology_resolution.py> .
+
+tx:repository a tx:Capability ;
+    rdfs:label "Repository manifests" ;
+    tx:partOf tx:catalog ;
+    rdfs:comment "Strict geas.yaml catalogs declare confined files and hashes. Operators can verify the declarations or explicitly refresh their digests." ;
+    tx:command "catalog-verify", "catalog-refresh" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/repository_catalog.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_repository_catalog.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_repository_catalog_cli.py> .
+
+tx:trust a tx:Capability ;
+    rdfs:label "Catalog authorization" ;
+    tx:partOf tx:repository ;
+    rdfs:comment "Repository trust controls operational use. Invocation-only authorization leaves confinement, hash verification and policy checks in force." ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/ontology_trust.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_ontology_trust.py> .
+
+tx:subscriptions a tx:Capability ;
+    rdfs:label "Git subscriptions" ;
+    tx:partOf tx:catalog ;
+    rdfs:comment "Named subscriptions bind Git sources and refs to managed checkouts. Synchronization supports selected pulls and pushes. Unsubscription preserves the checkout by default." ;
+    tx:command "ontology-subscribe", "ontology-sync", "ontology-unsubscribe" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/ontology_subscriptions.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/ontology_sync.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_ontology_subscriptions.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_ontology_sync.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_repository_subscription_end_to_end.py> .
+
+tx:removal a tx:Capability ;
+    rdfs:label "Managed removal recovery" ;
+    tx:partOf tx:subscriptions ;
+    rdfs:comment "Exact registered snapshots can be removed. Recovery reconciles interrupted subscription and snapshot removals before catalog use." ;
+    tx:command "ontology-snapshot-remove" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/ontology_recovery.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/removal_journal.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/ontology_trust.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_removal_recovery.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_ontology_snapshot_remove_cli.py> .
+
+tx:artifacts a tx:Capability ;
+    rdfs:label "Portable release artifacts" ;
+    tx:partOf tx:catalog ;
+    rdfs:comment "Changed SQLite and generated artifacts publish as content-addressed GitHub release assets. Lazy synchronization checks freshness and verifies downloads." ;
+    tx:command "ontology-artifact-publish", "ontology-artifact-sync" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/ontology_artifacts.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_ontology_artifacts.py> .
+
+tx:skills a tx:Capability ;
+    rdfs:label "Agent Skill lifecycle" ;
+    tx:partOf tx:catalog ;
+    rdfs:comment "An ontology exports to a managed portable skill. Updates check provenance, unlink preserves the snapshot and removal targets managed paths." ;
+    tx:command "skill-export", "skill-update", "skill-unlink", "skill-remove" ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/agent_skills.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/catalog_skill_export.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_agent_skills.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_catalog_skill_lifecycle.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_skill_end_to_end.py> .
+
+tx:builtin a tx:Capability ;
+    rdfs:label "Built-in Geas skill" ;
+    tx:partOf tx:skills ;
+    rdfs:comment "Configuration initialization installs the packaged Geas operating guide and reports its receipt." ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/user_config.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/agent_skills.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_builtin_geas_skill.py> .
+
+tx:updates a tx:Capability ;
+    rdfs:label "Geas update provenance" ;
+    tx:partOf tx:skills ;
+    rdfs:comment "The update flow checks trusted Geas installation provenance before continuing a skill refresh." ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/geas_update.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_geas_update.py> .
+
+tx:writeback a tx:Capability ;
+    rdfs:label "Pull request regeneration" ;
+    tx:partOf tx:skills ;
+    rdfs:comment "Deterministic skill regeneration and protected write-back use confined paths and credential scanning." ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/pr_skill_sync.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/credential_scanning.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/.github/workflows/pr-skill-regeneration.yml>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/.github/workflows/pr-skill-writeback.yml> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_pr_skill_sync.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_credential_scanning.py> .
+
+tx:acceptance a tx:Capability ;
+    rdfs:label "Build acceptance modes" ;
+    tx:partOf tx:promotion ;
+    rdfs:comment "Automatic mode selects Git acceptance for Git-backed profiles and proposal-only behavior otherwise. Named Git builds verify canonical manifests and apply them idempotently before research." ;
+    tx:implementedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/ontology_build.py>,
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/src/research_agent/ontology_config.py> ;
+    tx:verifiedBy
+        <https://github.com/Epiphytic/geas/blob/9490a901db509fc30ed88967391826c2a1d2f877/tests/test_ontology_build.py> .
