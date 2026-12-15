@@ -433,10 +433,11 @@ snapshot, projection, retrieval, export, and drift checking.
 ## Pull request review and merge
 
 After pushing a feature branch and opening a pull request, run an agentic
-Antigravity Neon review of the current PR head against its base. Give the
-reviewer access to the checkout and a terminal so it can inspect the diff,
-run relevant tests and report findings with the commands it ran. For example,
-use `agy --model gemini-4-neon-high --mode auto` from the PR worktree.
+Antigravity Neon review in **auto mode**. Always pass `--mode auto` explicitly.
+From the PR worktree, start the session with
+`agy --model gemini-4-neon-high --mode auto`. Give the reviewer terminal access
+to inspect the current PR head against its base, run relevant tests and report
+findings with the commands it ran.
 
 Address blocking findings and have Neon review any revised head. Once
 Antigravity has reviewed the current commit, blocking findings are resolved
