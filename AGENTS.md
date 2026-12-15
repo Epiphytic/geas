@@ -434,15 +434,18 @@ snapshot, projection, retrieval, export, and drift checking.
 
 After pushing a feature branch and opening a pull request, run an agentic
 Antigravity Neon review in **auto mode**. Always pass `--mode auto` explicitly.
-From the PR worktree, start the session with
+Use a clean, isolated clone of the PR head without local `.env` files, runtime
+data or access to project credentials. Start the session with
 `agy --model gemini-4-neon-high --mode auto`. Give the reviewer terminal access
-to inspect the current PR head against its base, run relevant tests and report
-findings with the commands it ran.
+to inspect the diff against the base and run relevant tests. Request a
+review-only verdict with the head SHA, findings, commands and results.
+Keep edits, commits, pushes and external actions outside the review session.
 
-Address blocking findings and have Neon review any revised head. Once
-Antigravity has reviewed the current commit, blocking findings are resolved
-and required checks pass, you are authorized to merge the PR without further
-confirmation. Verify the reviewed SHA at merge time and respect branch rules.
+Resolve blocking findings and have Neon review any revised head. You are
+authorized to merge any PR without further confirmation once Neon reports
+approval or no unresolved blockers for the exact head SHA and required checks
+pass. Enforce that SHA at merge time. Branch protections, canonical promotion
+verification and policy checks still apply.
 
 ## Coding conventions and review checklist
 

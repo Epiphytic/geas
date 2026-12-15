@@ -223,7 +223,7 @@ tx:pr18 a tx:PullRequest ;
     tx:mergeCommit <https://github.com/Epiphytic/geas/commit/992b3c639e6e3ffb0f7bb63be7fb69e19bd60154> ;
     tx:mergedAt "2026-08-29T04:22:29Z"^^xsd:dateTime ;
     tx:follows tx:commitedd32edede3f ;
-    tx:affects tx:skills, tx:writeback .
+    tx:affects tx:skills, tx:builtin, tx:updates .
 
 tx:pr19 a tx:PullRequest ;
     rdfs:label "feat: add Git-connected ontology catalogs and trust" ;
@@ -233,7 +233,7 @@ tx:pr19 a tx:PullRequest ;
     tx:mergeCommit <https://github.com/Epiphytic/geas/commit/566ccdd867c4b4b1af7f572268ad1ebfb6cc4949> ;
     tx:mergedAt "2026-09-01T20:08:02Z"^^xsd:dateTime ;
     tx:follows tx:pr18 ;
-    tx:affects tx:catalog, tx:subscriptions, tx:trust .
+    tx:affects tx:catalog, tx:subscriptions, tx:trust, tx:writeback .
 
 tx:pr20 a tx:PullRequest ;
     rdfs:label "feat: add deterministic Ontosphere RDF export" ;
