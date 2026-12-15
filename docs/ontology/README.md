@@ -37,6 +37,11 @@ tix --project geas import turtle /history/repository/ history docs/ontology/hist
 ```
 
 Inspect conflicts before updating an existing remote source. Keep task imports
-separate from these three graphs. For a first migration from the live Geas
-Beads database, run `bd export | tix --project geas import beads /task/repository/ beads -`.
-Check counts, dependencies and completion states before retiring any local data.
+separate from these three graphs. The initial migration to project `geas` on
+`https://tix.dev.epiphytic.org` used `/task/repository/` and source `beads`.
+The export exceeded the CLI's 64 KiB input limit. It was split into two JSONL
+batches, keeping the `geas-xh0` epic and its children together and all other
+issues together. Each batch contained every dependency target it referenced.
+Replaying the same batches with `tix --project geas import beads /task/repository/ beads -`
+on standard input skips unchanged records. Review later changes in Tix before
+reimporting local data.
