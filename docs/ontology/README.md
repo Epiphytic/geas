@@ -14,6 +14,10 @@ The prefix `tx:` expands to `urn:geas:repo:`.
 These graphs document Geas itself. The research ontologies under
 [`ontology/`](../../ontology/) have their own evidence and promotion rules.
 
+The initial history is immutable on Tix. [PR 22](history-pr22.ttl) extends
+it under the separate source `history-pr22`. Load both files to query the
+combined history. Publish subsequent changes as new history sources.
+
 ## Maintaining the graphs
 
 Preserve capability IRIs when names change. Update behavior and evidence together.
@@ -34,10 +38,11 @@ Publish reviewed Git files with the same destination and source names each time.
 tix --project geas import turtle /spec/repository/ vocabulary docs/ontology/vocabulary.ttl
 tix --project geas import turtle /spec/repository/ specification docs/ontology/specification.ttl
 tix --project geas import turtle /history/repository/ history docs/ontology/history.ttl
+tix --project geas import turtle /history/repository/ history-pr22 docs/ontology/history-pr22.ttl
 ```
 
-Inspect conflicts before updating an existing remote source. Keep task imports
-separate from these three graphs. The initial migration to project `geas` on
+Skip previously published immutable history sources. Keep task imports
+separate from the RDF imports. The initial migration to project `geas` on
 `https://tix.dev.epiphytic.org` used `/task/repository/` and source `beads`.
 The export exceeded the CLI's 64 KiB input limit. It was split into two JSONL
 batches, keeping the `geas-xh0` epic and its children together and all other

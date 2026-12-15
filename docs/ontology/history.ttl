@@ -5,7 +5,7 @@
 tx:history a tx:History ;
     rdfs:label "Geas repository history" ;
     rdfs:comment "First-parent changes from initialization through PR 20. Pull request dates come from GitHub. Direct commits use Git committer dates." ;
-    tx:includes tx:commitd59f9d26a805, tx:pr2, tx:pr3, tx:pr4, tx:pr5, tx:pr6, tx:pr7, tx:pr8, tx:pr9, tx:pr10, tx:pr11, tx:pr12, tx:pr13, tx:pr14, tx:pr15, tx:pr16, tx:pr17, tx:commitd6bf3f578e6b, tx:commit11383590fd18, tx:commitb22a83a5455b, tx:commitae6d2b931009, tx:commit36f2379030c6, tx:commitedd32edede3f, tx:pr18, tx:pr19, tx:pr20, tx:pr22, tx:authority, tx:derivation, tx:inert .
+    tx:includes tx:commitd59f9d26a805, tx:pr2, tx:pr3, tx:pr4, tx:pr5, tx:pr6, tx:pr7, tx:pr8, tx:pr9, tx:pr10, tx:pr11, tx:pr12, tx:pr13, tx:pr14, tx:pr15, tx:pr16, tx:pr17, tx:commitd6bf3f578e6b, tx:commit11383590fd18, tx:commitb22a83a5455b, tx:commitae6d2b931009, tx:commit36f2379030c6, tx:commitedd32edede3f, tx:pr18, tx:pr19, tx:pr20, tx:authority, tx:derivation, tx:inert .
 
 tx:commitd59f9d26a805 a tx:Commit ;
     rdfs:label "Initialize ontology-backed research agent" ;
@@ -244,16 +244,6 @@ tx:pr20 a tx:PullRequest ;
     tx:mergedAt "2026-09-02T06:14:30Z"^^xsd:dateTime ;
     tx:follows tx:pr19 ;
     tx:affects tx:rdf .
-
-tx:pr22 a tx:PullRequest ;
-    rdfs:label "Map Geas capabilities and Git history in Tix repository graphs" ;
-    rdfs:comment "Documents the merged command surface through PR 20, links code and test evidence, and checks command coverage. PR 21 remains outside this baseline." ;
-    tx:number 22 ;
-    tx:url <https://github.com/Epiphytic/geas/pull/22> ;
-    tx:state "open" ;
-    tx:workItem "geas-bcm" ;
-    tx:affects tx:specification ;
-    tx:evidence <https://github.com/Epiphytic/geas/commit/851451aa6a67f4a1a746d2c977de058357aedcdf> .
 
 tx:authority a tx:Decision ;
     rdfs:label "Git governs maintained ontology acceptance" ;

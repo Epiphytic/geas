@@ -14,8 +14,11 @@ TX = Namespace("urn:geas:repo:")
 
 def test_repository_graphs() -> None:
     graph = Graph()
-    for name in ("vocabulary", "specification", "history"):
-        graph.parse(ROOT / "docs" / "ontology" / f"{name}.ttl", format="turtle")
+    directory = ROOT / "docs" / "ontology"
+    for path in sorted(directory.glob("*.ttl")):
+        graph.parse(path, format="turtle")
+    assert (TX.Capability, RDF.type, RDFS.Class) in graph
+    assert (TX.history, RDF.type, TX.History) in graph
 
     capabilities = set(graph.subjects(RDF.type, TX.Capability))
     commands = next(
